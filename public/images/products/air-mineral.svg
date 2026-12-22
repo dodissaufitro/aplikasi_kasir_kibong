@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  <rect x="182" y="45" width="36" height="18" rx="4" fill="#0284c7"/>
+  <path d="M180 63 L220 63 L235 95 L235 235 C235 245 227 250 218 250 L182 250 C173 250 165 245 165 235 L165 95 Z" fill="url(#water)" stroke="#0369a1" stroke-width="4"/>
+  <rect x="165" y="135" width="70" height="55" fill="#0284c7" opacity="0.9"/>
+  <text x="200" y="167" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">600 ML</text>
+  <text x="200" y="280" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0369a1">AIR MINERAL</text>
+</svg>

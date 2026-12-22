@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg6)"/>
+  <ellipse cx="200" cy="185" rx="95" ry="38" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+  <path d="M120 175 C135 125 265 125 280 175 C255 190 145 190 120 175 Z" fill="#d97706" stroke="#92400e" stroke-width="4"/>
+  <path d="M155 140 C165 160 165 175 160 183 M200 132 L200 185 M245 140 C235 160 235 175 240 183" stroke="#92400e" stroke-width="3" fill="none"/>
+  <text x="200" y="280" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e">ROTI CROISSANT BUTTER</text>
+</svg>

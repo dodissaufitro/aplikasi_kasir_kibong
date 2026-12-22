@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fee2e2"/>
+      <stop offset="100%" stop-color="#fecaca"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg3)"/>
+  <path d="M135 65 L265 65 L255 240 L145 240 Z" rx="12" fill="#dc2626" stroke="#991b1b" stroke-width="4"/>
+  <rect x="132" y="55" width="136" height="16" rx="4" fill="#b91c1c"/>
+  <rect x="142" y="234" width="116" height="14" rx="4" fill="#b91c1c"/>
+  <circle cx="200" cy="145" r="42" fill="#fef08a"/>
+  <ellipse cx="190" cy="140" rx="16" ry="11" fill="#f59e0b" transform="rotate(-20 190 140)"/>
+  <ellipse cx="212" cy="152" rx="15" ry="10" fill="#ea580c" transform="rotate(25 212 152)"/>
+  <text x="200" y="280" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#991b1b">KERIPIK BALADO 150G</text>
+</svg>

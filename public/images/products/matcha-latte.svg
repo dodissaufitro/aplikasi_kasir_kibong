@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <linearGradient id="matcha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg5)"/>
+  <path d="M145 95 L255 95 L240 238 C238 245 231 249 223 249 L177 249 C169 249 162 245 160 238 Z" fill="url(#matcha)" stroke="#166534" stroke-width="4"/>
+  <ellipse cx="200" cy="95" rx="58" ry="12" fill="#f0fdf4" stroke="#166534" stroke-width="4"/>
+  <path d="M196 42 L208 42 L204 108 L192 108 Z" fill="#16a34a"/>
+  <text x="200" y="280" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#14532d">MATCHA LATTE</text>
+</svg>

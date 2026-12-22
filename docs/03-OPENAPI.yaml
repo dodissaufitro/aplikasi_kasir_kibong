@@ -1,0 +1,131 @@
+openapi: 3.0.3
+info:
+  title: Kibong POS REST API
+  version: 1.0.0
+  description: Multi-outlet Point of Sale API with Laravel Sanctum & Midtrans Payment Gateway
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      summary: Health Check
+      security: []
+      responses:
+        '200': { description: Service healthy }
+  /auth/login:
+    post:
+      summary: Login & obtain Sanctum token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                device_name: { type: string }
+      responses:
+        '200': { description: Authenticated }
+        '401': { description: Invalid credentials }
+  /auth/me:
+    get:
+      summary: Get current authenticated user, roles, permissions, and outlets
+      responses:
+        '200': { description: User profile }
+  /auth/change-password:
+    post:
+      summary: Change current user password
+      responses:
+        '200': { description: Password updated }
+  /auth/logout:
+    post:
+      summary: Revoke current Sanctum token
+      responses:
+        '200': { description: Logged out }
+  /products:
+    get:
+      summary: List active products for active outlet
+      parameters:
+        - in: header
+          name: X-Outlet-Id
+          schema: { type: integer }
+        - in: query
+          name: search
+          schema: { type: string }
+      responses:
+        '200': { description: Paginated products }
+  /products/barcode/{barcode}:
+    get:
+      summary: Lookup product by barcode or SKU
+      parameters:
+        - in: path
+          name: barcode
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Product found }
+        '404': { description: Not found }
+  /checkout:
+    post:
+      summary: Create POS sale (supports cash, split payment, hold, and Midtrans gateway)
+      responses:
+        '201': { description: Sale created }
+        '422': { description: Validation or business rule error }
+  /payments/{payment}/token:
+    post:
+      summary: Generate Midtrans Snap token & payment URL
+      parameters:
+        - in: path
+          name: payment
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Snap token generated }
+  /payments/{payment}/reconcile:
+    post:
+      summary: Reconcile payment status directly with Midtrans API
+      parameters:
+        - in: path
+          name: payment
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Reconciled }
+  /payments/{payment}/cancel:
+    post:
+      summary: Cancel pending Midtrans payment
+      parameters:
+        - in: path
+          name: payment
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Cancelled }
+  /webhooks/midtrans:
+    post:
+      summary: Midtrans Payment Notification Webhook (SHA-512 verified)
+      security: []
+      responses:
+        '200': { description: Webhook processed }
+        '403': { description: Invalid signature }
+  /customers:
+    get:
+      summary: List active customers & members
+      responses:
+        '200': { description: Customer list }
+  /sales:
+    get:
+      summary: List sales history
+      responses:
+        '200': { description: Paginated sales }

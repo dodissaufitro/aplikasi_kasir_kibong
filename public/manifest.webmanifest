@@ -1,0 +1,22 @@
+{
+  "name": "Kibong POS - Sistem Kasir & Order Martabak",
+  "short_name": "Kibong POS",
+  "description": "Aplikasi Kasir Digital & Pemesanan Online Multi-Outlet dengan QRIS iPaymu",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4F46E5",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "/images/products/martabak_cokelat_keju.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/images/products/martabak_cokelat_keju.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
