@@ -164,10 +164,9 @@ class CustomerCheckoutController extends Controller
 
             return response()->json([
                 'message' => $validated['payment_method'] === 'ipaymu'
-                    ? ($ipaymuConfigured
-                        ? 'Silakan scan QRIS iPaymu untuk menyelesaikan pembayaran.'
-                        : 'Pesanan dibuat, namun IPAYMU_VA & IPAYMU_API_KEY belum diisi di .env.')
+                    ? 'Silakan scan QRIS di bawah ini untuk menyelesaikan pembayaran.'
                     : 'Pesanan dibuat! Tunjukkan nomor pesanan ini ke kasir untuk pembayaran tunai.',
+                'payment_method' => $validated['payment_method'],
                 'sale' => $sale->fresh(['items', 'payments', 'outlet', 'customer']),
                 'ipaymu' => $ipaymuData,
                 'ipaymu_configured' => $ipaymuConfigured,

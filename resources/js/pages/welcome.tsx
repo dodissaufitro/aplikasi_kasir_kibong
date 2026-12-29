@@ -79,6 +79,7 @@ export default function Welcome({
     const [submitting, setSubmitting] = useState(false);
 
     const [orderResult, setOrderResult] = useState<{
+        payment_method?: 'ipaymu' | 'cash';
         sale: { invoice_number: string; grand_total: string | number; payment_status: string; status: string };
         ipaymu?: { payment_url?: string; qr_string?: string; qr_image?: string; session_id?: string; reference_id?: string } | null;
         ipaymu_configured?: boolean;
@@ -575,7 +576,7 @@ export default function Welcome({
                                         onClick={() => setPaymentMethod('ipaymu')}
                                     >
                                         <QrCode className="mr-1.5 h-4 w-4" />
-                                        iPaymu (QRIS / VA)
+                                        Pembayaran QRIS
                                     </Button>
                                     <Button
                                         type="button"
@@ -624,13 +625,22 @@ export default function Welcome({
                             <div className="flex flex-col items-center gap-2 rounded-xl border p-4">
                                 {orderResult.ipaymu?.qr_string ? (
                                     <>
-                                        <Badge className="bg-indigo-600 text-white">Scan QRIS iPaymu</Badge>
+                                        <Badge className="bg-indigo-600 text-white">Scan QRIS Pembayaran</Badge>
                                         <QRCodeSVG value={orderResult.ipaymu.qr_string} size={180} />
                                     </>
                                 ) : orderResult.ipaymu?.qr_image ? (
                                     <>
-                                        <Badge className="bg-indigo-600 text-white">Scan QRIS iPaymu</Badge>
-                                        <img src={orderResult.ipaymu.qr_image} alt="QRIS iPaymu" className="h-44 w-44" />
+                                        <Badge className="bg-indigo-600 text-white">Scan QRIS Pembayaran</Badge>
+                                        <img src={orderResult.ipaymu.qr_image} alt="QRIS Pembayaran" className="h-44 w-44" />
+                                    </>
+                                ) : orderResult.payment_method === 'ipaymu' ? (
+                                    <>
+                                        <Badge className="bg-indigo-600 text-white">Scan QRIS Pembayaran</Badge>
+                                        <img
+                                            src="/images/qris-dana.jpg"
+                                            alt="QRIS DANA Kibong POS"
+                                            className="w-60 rounded-xl border bg-white object-contain shadow-xs"
+                                        />
                                     </>
                                 ) : (
                                     <QRCodeSVG value={orderResult.sale.invoice_number} size={130} />

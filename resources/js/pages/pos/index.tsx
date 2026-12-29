@@ -663,7 +663,7 @@ export default function PosIndex({
                                 </div>
                             </div>
 
-                            {midtransData?.payment_url && (
+                            {midtransData?.payment_url ? (
                                 <div className="flex flex-col items-center gap-2 rounded-lg border p-3">
                                     <p className="flex items-center gap-1 text-xs font-medium">
                                         <QrCode className="h-4 w-4" /> Scan / Buka Link Pembayaran Midtrans
@@ -678,7 +678,18 @@ export default function PosIndex({
                                         Buka Halaman Pembayaran Midtrans
                                     </a>
                                 </div>
-                            )}
+                            ) : paymentMethod === 'qris' ? (
+                                <div className="flex flex-col items-center gap-2 rounded-lg border p-3">
+                                    <p className="flex items-center gap-1 text-xs font-medium">
+                                        <QrCode className="h-4 w-4" /> Scan QRIS Pembayaran
+                                    </p>
+                                    <img
+                                        src="/images/qris-dana.jpg"
+                                        alt="QRIS DANA Kibong POS"
+                                        className="w-56 rounded-lg border bg-white object-contain"
+                                    />
+                                </div>
+                            ) : null}
 
                             <div className="flex gap-2">
                                 <Button asChild className="flex-1" variant="outline">
