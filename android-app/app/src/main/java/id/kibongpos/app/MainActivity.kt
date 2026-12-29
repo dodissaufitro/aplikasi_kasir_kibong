@@ -59,11 +59,11 @@ class MainActivity : AppCompatActivity() {
         @Suppress("DEPRECATION")
         window.statusBarColor = getColor(R.color.indigo_dark)
         @Suppress("DEPRECATION")
-        window.navigationBarColor = getColor(R.color.bg_dark)
+        window.navigationBarColor = getColor(R.color.nav_white)
 
         WindowInsetsControllerCompat(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
+            isAppearanceLightNavigationBars = true
         }
 
         rootContainer = findViewById(R.id.rootContainer)

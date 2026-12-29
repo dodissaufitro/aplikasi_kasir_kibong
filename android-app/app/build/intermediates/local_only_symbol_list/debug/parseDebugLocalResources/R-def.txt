@@ -1,8 +1,9 @@
 R_DEF: Internal format may change without notice
 local
-color bg_dark
+color bg_light
 color indigo_dark
 color indigo_primary
+color nav_white
 drawable ic_logo
 id loadingOverlay
 id rootContainer

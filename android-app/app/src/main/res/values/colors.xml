@@ -1,5 +1,6 @@
 <resources>
     <color name="indigo_primary">#4F46E5</color>
-    <color name="indigo_dark">#312E81</color>
-    <color name="bg_dark">#0F172A</color>
+    <color name="indigo_dark">#4338CA</color>
+    <color name="bg_light">#F8FAFC</color>
+    <color name="nav_white">#FFFFFF</color>
 </resources>
