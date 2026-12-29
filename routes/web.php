@@ -92,7 +92,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('dashboard');
 
     // Multi-outlet switcher
-    Route::post('outlets/switch', [OutletController::class, 'switchOutlet'])->name('outlets.switch');
+    Route::post('outlets/switch', [OutletController::class, 'switchOutlet'])
+        ->middleware('permission:dashboard.view|pos.access')
+        ->name('outlets.switch');
 
     // POS & Checkout
     Route::middleware('permission:pos.access')->group(function () {
@@ -102,12 +104,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Midtrans Payments (authenticated staff)
-    Route::post('payments/{payment}/token', [PaymentController::class, 'createToken'])->name('payments.token');
-    Route::post('payments/{payment}/reconcile', [PaymentController::class, 'reconcile'])->name('payments.reconcile');
-    Route::post('payments/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payments.cancel');
+    Route::middleware('permission:pos.access|sales.view')->group(function () {
+        Route::post('payments/{payment}/token', [PaymentController::class, 'createToken'])->name('payments.token');
+        Route::post('payments/{payment}/reconcile', [PaymentController::class, 'reconcile'])->name('payments.reconcile');
+        Route::post('payments/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payments.cancel');
+    });
 
     // Shifts
-    Route::prefix('shifts')->name('shifts.')->group(function () {
+    Route::prefix('shifts')->name('shifts.')->middleware('permission:pos.access|shift.open|shift.close')->group(function () {
         Route::get('/', [ShiftController::class, 'index'])->name('index');
         Route::post('open', [ShiftController::class, 'open'])->middleware('permission:shift.open')->name('open');
         Route::post('{shift}/cash-movement', [ShiftController::class, 'cashMovement'])->middleware('permission:shift.cash_movement')->name('cash-movement');

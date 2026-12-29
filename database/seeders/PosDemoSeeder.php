@@ -82,6 +82,7 @@ class PosDemoSeeder extends Seeder
             ['name' => 'Manager Operasional', 'email' => 'manager@kibongpos.id', 'role' => 'Manager', 'outlet' => $outletMain->id],
             ['name' => 'Kasir Pagi', 'email' => 'kasir@kibongpos.id', 'role' => 'Kasir', 'outlet' => $outletMain->id],
             ['name' => 'Staff Gudang', 'email' => 'gudang@kibongpos.id', 'role' => 'Gudang', 'outlet' => $outletMain->id],
+            ['name' => 'Pelanggan Demo', 'email' => 'pelanggan@kibongpos.id', 'phone' => '081234567890', 'role' => 'Pelanggan', 'outlet' => $outletMain->id],
         ];
 
         foreach ($users as $u) {
@@ -91,6 +92,7 @@ class PosDemoSeeder extends Seeder
                     'business_id' => $business->id,
                     'default_outlet_id' => $u['outlet'],
                     'name' => $u['name'],
+                    'phone' => $u['phone'] ?? null,
                     'password' => Hash::make('password'),
                     'email_verified_at' => now(),
                     'is_active' => true,
