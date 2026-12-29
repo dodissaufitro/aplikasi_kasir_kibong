@@ -297,12 +297,14 @@ export default function PosIndex({
             setSplitPayments([]);
             setTenderedCash('');
             setVoucherCode('');
+            setCustomerId('none');
             setOrderDiscountType('none');
             setOrderDiscountValue(0);
 
             if (!hold) {
                 setCompletedSale(data.sale);
                 setMidtransData(data.ipaymu || data.midtrans || null);
+                router.reload({ only: ['products', 'heldSales'] });
 
                 const snap = (window as unknown as { snap?: { pay: (token: string, opts: Record<string, unknown>) => void } }).snap;
                 if (data.midtrans?.snap_token && snap) {
@@ -313,6 +315,7 @@ export default function PosIndex({
                     });
                 }
             } else {
+                setPaymentMethod('cash');
                 router.reload({ only: ['heldSales'] });
             }
         } catch (err) {
@@ -637,7 +640,15 @@ export default function PosIndex({
             </div>
 
             {/* Receipt & Midtrans Payment Modal */}
-            <Dialog open={!!completedSale} onOpenChange={() => setCompletedSale(null)}>
+            <Dialog
+                open={!!completedSale}
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setCompletedSale(null);
+                        setPaymentMethod('cash');
+                    }
+                }}
+            >
                 <DialogContent className="max-w-md">
                     <DialogHeader>
                         <DialogTitle>Transaksi Berhasil</DialogTitle>

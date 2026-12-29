@@ -189,6 +189,7 @@ export default function Welcome({
             setShowCheckout(false);
             setOrderResult(data);
             toast.success('Pesanan berhasil dibuat!');
+            router.reload({ only: ['products'] });
 
             if (data.ipaymu?.payment_url) {
                 window.open(data.ipaymu.payment_url, '_blank', 'noopener,noreferrer');
@@ -614,7 +615,15 @@ export default function Welcome({
             </Dialog>
 
             {/* Order Confirmation / Payment Modal */}
-            <Dialog open={!!orderResult} onOpenChange={() => setOrderResult(null)}>
+            <Dialog
+                open={!!orderResult}
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setOrderResult(null);
+                        setCart([]);
+                    }
+                }}
+            >
                 <DialogContent className="max-w-sm text-center">
                     <DialogHeader>
                         <DialogTitle>Pesanan Berhasil Dibuat</DialogTitle>
